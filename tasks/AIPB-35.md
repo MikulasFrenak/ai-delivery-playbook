@@ -2,7 +2,7 @@
 
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
-**Status:** open
+**Status:** done — [PR #64](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/64), closed 2026-12-04
 **Source:** written at the time
 **Related:** [`/diagram`](../skills/diagram.md) (draw.io from code), [`/figma-plugin`](../skills/figma-plugin.md) (Figma MCP write limit). Constitution I (a person decides), III (evidence, not claims), IV (build for a real need)
 
@@ -10,7 +10,7 @@
 
 ## What & Why
 
-A multi-role delivery process (who does what, who hands over to whom) was drawn for a team workshop in 2026-11-20. It went through several rounds: first a Mermaid diagram turned into a FigJam board by the Figma MCP, then role colours, then handovers as a distinct shape, then a pasted import that came out with tangled arrows, then a simplified version. Nothing in the playbook said how to do that: `/diagram` writes draw.io from code, and `/figma-plugin` draws designs, not process diagrams.
+A multi-role delivery process (who does what, who hands over to whom) was drawn for a team workshop on 2026-11-20. It went through several rounds: first a Mermaid diagram turned into a FigJam board by the Figma MCP, then role colours, then handovers as a distinct shape, then a pasted import that came out with tangled arrows, then a simplified version. Nothing in the playbook said how to do that: `/diagram` writes draw.io from code, and `/figma-plugin` draws designs, not process diagrams.
 
 Two skills, split by where the diagram lives:
 
