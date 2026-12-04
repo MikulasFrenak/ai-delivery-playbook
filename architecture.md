@@ -34,6 +34,8 @@ code-doc
 public-repo-check
 generate-agents-md
 diagram
+mermaid-diagram
+figjam-diagram
 postmortem
 test-scaffold
 agent-eval
