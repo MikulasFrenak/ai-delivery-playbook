@@ -2,7 +2,7 @@
 
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
-**Status:** open
+**Status:** done — [PR #65](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/65), closed 2026-12-04
 **Source:** written at the time
 **Related:** [`lifecycle/architecture.md`](../lifecycle/architecture.md) (its Gap: no durable record of an architecture decision beyond the task file). Constitution II (the spec outlives the change), III (evidence, not claims)
 
@@ -18,14 +18,14 @@ The live part (principle IV): the playbook's own first two ADRs are written in t
 
 ## Acceptance Criteria
 
-- [ ] `docs/architecture-decisions.md`: what an ADR is and isn't (vs. task file and constitution), when to write one (trigger questions), the format, the status lifecycle, what may change after acceptance (and what needs a new ADR instead), numbering, where ADRs live, who accepts one, sources
-- [ ] `skills/adr.md`: frontmatter per `CONTRIBUTING.md`; Inputs, Output, Guardrails; workflow from "is this ADR-worthy" to the index update; an agent never sets `accepted` on its own
-- [ ] `docs/adr/README.md` index, `docs/adr/0001-…` and `docs/adr/0002-…` written with the skill's template
-- [ ] `/create-task` reads accepted ADRs in Step 4, runs the trigger questions in Step 5, and its templates carry an `**ADR:**` line
-- [ ] `/implement-task` reads the ADRs the task file links before coding, and stops if implementation needs to break one
-- [ ] `/review-pr` treats a change that breaks an accepted ADR without a superseding one as a `Must` finding
-- [ ] Registered: `AGENTS.md` skills table and a short ADR section, `architecture.md` Level 1, `lifecycle/architecture.md` (Gap closed), `workflows/feature-delivery.md`, `docs/vocabulary.md`
-- [ ] `tasks/README.md` row, `PLAN.md` status; `check-docs.mjs` passes; added lines scanned for leaks
+- [x] `docs/architecture-decisions.md`: what an ADR is and isn't (vs. task file and constitution), when to write one (trigger questions), the format, the status lifecycle, what may change after acceptance (and what needs a new ADR instead), numbering, where ADRs live, who accepts one, sources
+- [x] `skills/adr.md`: frontmatter per `CONTRIBUTING.md`; Inputs, Output, Guardrails; workflow from "is this ADR-worthy" to the index update; an agent never sets `accepted` on its own
+- [x] `docs/adr/README.md` index, `docs/adr/0001-…` and `docs/adr/0002-…` written with the skill's template
+- [x] `/create-task` reads accepted ADRs in Step 4, runs the trigger questions in Step 5, and its templates carry an `**ADR:**` line
+- [x] `/implement-task` reads the ADRs the task file links before coding, and stops if implementation needs to break one
+- [x] `/review-pr` treats a change that breaks an accepted ADR without a superseding one as a `Must` finding
+- [x] Registered: `AGENTS.md` skills table and a short ADR section, `architecture.md` Level 1, `lifecycle/architecture.md` (Gap closed), `workflows/feature-delivery.md`, `docs/vocabulary.md`
+- [x] `tasks/README.md` row, `PLAN.md` status; `check-docs.mjs` passes; added lines scanned for leaks
 
 ## Architecture Notes
 
@@ -34,6 +34,12 @@ The live part (principle IV): the playbook's own first two ADRs are written in t
 - **After acceptance an ADR's body doesn't change.** A new fact is a new ADR that supersedes the old one (replaces it) or amends it (the old one still holds, the new one adds to it). Same idea as the task file's `Updated by` / `Superseded by`.
 - **No constitution amendment.** ADRs sit below the constitution like other conventions; making "decisions are recorded" a principle would be its own ticket.
 
+## What was built
+
+`/adr` and its paired `docs/architecture-decisions.md`, a `docs/adr/` log with ADR-0001 and ADR-0002 written through the skill,
+and ADR reads in `/create-task` (Steps 4–6), `/implement-task` (Steps 1b and 4) and `/review-pr` (Step 4). Registered everywhere
+`CONTRIBUTING.md` asks, plus the feature-delivery workflow and vocabulary.
+
 ## Open Questions
 
-- Should the CI docs check validate ADR files (status line, index row)? Not now: wait until a missed index row actually happens.
+- Should the CI docs check validate ADR files (status line, index row)? **Answered: not now.** Add it the first time an index row is actually missed (principle IV).
