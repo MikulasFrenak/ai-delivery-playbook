@@ -44,3 +44,4 @@ One file per ticket of this repo's own work. Each is the ticket's spec and plan 
 | [AIPB-33](./AIPB-33.md) | MCP governance for unattended agents: the allowlist is the approval | open |  | written at the time |  |
 | [AIPB-34](./AIPB-34.md) | /figma-plugin: draw a design brief into Figma without the MCP's limit | done | [#63](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/63) | written at the time |  |
 | [AIPB-35](./AIPB-35.md) | /mermaid-diagram and /figjam-diagram: a process as reviewable text, then on a whiteboard | done | [#64](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/64) | written at the time |  |
+| [AIPB-36](./AIPB-36.md) | /adr: architecture decision records, and the skills that read them | open |  | written at the time |  |

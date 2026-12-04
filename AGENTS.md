@@ -21,7 +21,7 @@ If you're using Claude Code specifically, also read `CLAUDE.md` — it's a thin 
 | `workflows/` | 2 — Workflows | Multi-skill sequences for a delivery scenario |
 | `lifecycle/` | 3 — Software Delivery Lifecycle | Stage-level docs (Requirements → Release) |
 | `examples/` | 4 — Worked Examples | Real traces of a workflow run end to end — how the run went and what it proved. The ticket's task file holds what was decided and why; the two link each other |
-| `docs/` | Reference | Setup and tooling docs (e.g. `mcp-servers.md`, `mcp-governance.md`, `deployment.md`, `error-handling.md`, `sla-framework.md`, `test-maintenance.md`, `security.md`, `web-performance.md`, `figma-plugin.md`, `eval-framework.md`, `mobile-agent-loop.md`, `vocabulary.md`, `future-considerations.md`) |
+| `docs/` | Reference | Setup and tooling docs (e.g. `mcp-servers.md`, `mcp-governance.md`, `deployment.md`, `error-handling.md`, `sla-framework.md`, `test-maintenance.md`, `security.md`, `web-performance.md`, `figma-plugin.md`, `architecture-decisions.md`, `eval-framework.md`, `mobile-agent-loop.md`, `vocabulary.md`, `future-considerations.md`), and `adr/`, this repo's own architecture decision log |
 | `evals/` | Reference | Golden-set scorecards produced by [`/agent-eval`](./skills/agent-eval.md) — one `<skill-name>.md` per evaluated skill, kept durable so score history stays comparable over time |
 | `.github/` | Reference | This repo's CI: `workflows/` and `scripts/` for the checks, a testing deploy of the MCP server per PR, the real deploy on merge, PR hygiene and an on-demand Claude review. What runs when, and the one-time setup, is in [`docs/ci.md`](./docs/ci.md) |
 | `CONSTITUTION.md` | Reference | The principles every plan and PR is checked against — the first stage of spec-driven development. Above this file: where a convention here conflicts with a principle, the principle wins |
@@ -266,6 +266,7 @@ That's about invoking a tool call in the moment; a separate, earlier decision is
 | [`/code-doc`](./skills/code-doc.md) | Create or update a `doc.md` for a component, module, or feature section after implementing or changing it |
 | [`/public-repo-check`](./skills/public-repo-check.md) | Scan working tree + git history for secrets, UUIDs, and org-specific naming before pushing to a public remote |
 | [`/generate-agents-md`](./skills/generate-agents-md.md) | Split a repo's `CLAUDE.md` into a tool-agnostic `AGENTS.md` + a thin Claude-only `CLAUDE.md` import shim, following this repo's own split |
+| [`/adr`](./skills/adr.md) | Record an architecture decision in `docs/adr/` (context, considered options, decision, all consequences) when it's hard to reverse, outlives its ticket, crosses a boundary or weighed real alternatives; supersede or amend an accepted one with a new ADR. Drafts `proposed`; a person accepts. Paired with [`docs/architecture-decisions.md`](./docs/architecture-decisions.md) |
 | [`/diagram`](./skills/diagram.md) | Generate a draw.io flow/activity/swimlane diagram from a module's code — useful for documenting a non-obvious multi-step or multi-actor flow |
 | [`/mermaid-diagram`](./skills/mermaid-diagram.md) | Write a multi-role process as a Mermaid diagram in a Markdown file: role colours, handovers as their own shape, a separate legend, and layout rules that keep a whiteboard import clean. The text is the source of truth, reviewable in a PR |
 | [`/figjam-diagram`](./skills/figjam-diagram.md) | Put a Mermaid diagram on a FigJam board through the Figma MCP so product, QA and design can read and comment on it: loads the MCP's diagram guidance, reuses one board across iterations, and handles an expired sign-in and the call limit |
@@ -308,6 +309,10 @@ A task file written after the fact (from a PR and its commits rather than at the
 **Post-mortems** for bugs that were incidents live next to the task files at `<package-root>/tasks/postmortems/TICKET-ID.md`, written by [`/postmortem`](./skills/postmortem.md) and kept the same way. Links run both ways: the post-mortem's `**Task:**` line points to the ticket's task file, which gets a `**Postmortem:**` line — and so does every corrective-action ticket, whose ID goes on its action line in the post-mortem. The post-mortem is committed like a task file; only the raw scratch notes it's written from (`tasks/postmortems/TICKET-ID.notes.md`) stay out of git.
 
 **Worked examples** link the same way. A ticket whose run is written up in `examples/` gets a `**Worked example:**` line, and the example opens with `**Task file:**` pointing back. The example doesn't repeat the task file's What & Why — it covers how the run went, which skill caught what, and what that proved. Write one only when a run taught something about the workflow itself; most tickets don't need one.
+
+### Architecture decisions (ADRs)
+
+A decision about the system that reaches past one ticket gets an **ADR** in `docs/adr/NNNN-kebab-title.md`, indexed in `docs/adr/README.md`. The task file links it on its `**ADR:**` line and the ADR links back with `**Task:**`. An accepted ADR's body never changes: a later decision is a new ADR that supersedes it (replaces) or amends it (adds to it). An agent drafts `proposed`; a person accepts. When to write one and the full rules: [`docs/architecture-decisions.md`](./docs/architecture-decisions.md). This repo's own log: [`docs/adr/`](./docs/adr/README.md).
 
 ### Design-tool skills
 
