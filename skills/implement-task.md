@@ -115,7 +115,7 @@ If any of these aren't documented in the package's `CLAUDE.md`, that's a gap —
 Add entries to the package's QA-selector file for every new interactive element, following its existing naming convention (e.g. `package-name--section--element`). Import selectors from that shared file in tests — never inline strings.
 
 #### 5b. Feature Flag (if required)
-Follow the package's flag-registration pattern exactly — typically: add the flag identifier to a central enum/constants file, then register it wherever the package reads active flags into its runtime state. If the package has no flag system yet, check `docs/mcp-servers.md` for the feature-flag MCP before assuming one needs to be built from scratch.
+Follow the package's flag-registration pattern exactly — typically: add the flag identifier to a central enum/constants file, then register it wherever the package reads active flags into its runtime state. If the package has no flag system yet, check `docs/mcp-servers.md` for the feature-flag MCP before assuming one needs to be built from scratch. For what kind of flag it is, its failure default and its removal ticket, see `docs/feature-flags.md`.
 
 #### 5c. Cross-Module Routes (if cross-module navigation needed)
 Add the route to the package's shared routes enum/constants file and reference it by name — never hardcode a path string. If the router's history can be rewritten externally (e.g. by a host shell), read the *current* URL (`window.location.search`) rather than trusting a routing prop that might be stale.
