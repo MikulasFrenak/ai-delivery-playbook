@@ -21,6 +21,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: anthropics/claude-code-action@v1
+        id: claude
         with:
           # One of the two: a subscription token (`claude setup-token`) or an API key. See docs/ci.md for storing it.
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -73,3 +74,11 @@ jobs:
             --model claude-sonnet-5-5
             --max-turns 40
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(git log:*),Bash(git diff:*),Bash(git show:*),Bash(git blame:*),Bash(git merge-base:*),Read,Glob,Grep"
+      - name: Tokens and cost of this run
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUBSCRIPTION: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          node .github/scripts/review-usage.mjs "${{ steps.claude.outputs.execution_file }}" > "$RUNNER_TEMP/usage.md"
+          gh pr comment ${{ github.event.pull_request.number }} --body-file "$RUNNER_TEMP/usage.md"

@@ -20,7 +20,7 @@ shouldn't reach a deploy.
 ```bash
 node mcp-server/test.js
 (cd mcp-server/remote && node build.js && node test.js)
-node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs
+node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs .github/scripts/review-usage.test.mjs
 ```
 
 ## PR hygiene
@@ -108,3 +108,12 @@ If it fails within seconds with "Environment variable validation failed", no Cla
 the one-time setup above, then re-add the label.
 
 If it fails within seconds at `$0`, the credential was refused. Store it again as in step 2.
+
+### What a review costs
+
+After each review, the job reads the run's execution file with `.github/scripts/review-usage.mjs` and posts one comment
+on the PR: the cost, turns and minutes, and a row per model with input, output and cache tokens. The same table goes in
+the job summary. It's a PR comment so it can be read in the GitHub mobile app, and a re-review's comment sits next to
+the first one's, so the two can be compared. With a subscription token (`CLAUDE_CODE_OAUTH_TOKEN`) the cost is the list
+price of those tokens, an estimate, since a subscription isn't billed per token. On this public repo the numbers are
+public too.

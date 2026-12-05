@@ -32,7 +32,7 @@ jobs:
         working-directory: mcp-server/remote
         run: node build.js && node test.js
       - name: Skill frontmatter, registration and relative links
-        run: node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs
+        run: node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs .github/scripts/review-usage.test.mjs
       - name: Keep the checked bundle for the deploys
         uses: actions/upload-artifact@v7
         with:
