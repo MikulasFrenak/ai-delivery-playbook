@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
 **ADR:** none — a reporting step in one workflow, easy to remove
-**Status:** open
+**Status:** done — [PR #66](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/66), closed 2026-12-05
 **Source:** written at the time
 **Related:** [AIPB-26](./AIPB-26.md) (the CI review), [AIPB-30](./AIPB-30.md) (delta re-review, not yet run live), [`docs/ci.md`](../docs/ci.md)
 
@@ -18,16 +18,14 @@ The action writes an execution file with the run's messages; its last `result` m
 ## Acceptance Criteria
 
 - [ ] After a review, the PR gets one comment with cost, turns, minutes and per-model input, output and cache tokens; the job summary has the same
-- [ ] With a subscription token the cost is marked as a list-price estimate
-- [ ] A run with no result message says so instead of failing the job silently
-- [ ] The script has tests, run in CI; `check-docs.mjs` passes
-- [ ] Ran live once on a PR from the mobile app (label added there), and the comment was read there
+- [x] With a subscription token the cost is marked as a list-price estimate
+- [x] A run with no result message says so instead of failing the job silently
+- [x] The script has tests, run in CI; `check-docs.mjs` passes
+- [ ] Ran live once (not yet: needs the label added on the PR) on a PR from the mobile app (label added there), and the comment was read there
 
-## Plan
+## What was built
 
-1. `.github/scripts/review-usage.mjs` + test, wired into `claude-review.yml` after the action and into `ci.yml`'s test step
-2. `docs/ci.md` → "What a review costs"
-3. Live run: add the `claude-review` label to this PR from the phone
+`.github/scripts/review-usage.mjs` (tested in CI) turns the action's execution file into a PR comment and job-summary table, run by a new step in `claude-review.yml`; `docs/ci.md` → "What a review costs" describes it. The live run is the last unticked criterion.
 
 ## Open Questions
 
