@@ -46,4 +46,4 @@ One file per ticket of this repo's own work. Each is the ticket's spec and plan 
 | [AIPB-35](./AIPB-35.md) | /mermaid-diagram and /figjam-diagram: a process as reviewable text, then on a whiteboard | done | [#64](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/64) | written at the time |  |
 | [AIPB-36](./AIPB-36.md) | /adr: architecture decision records, and the skills that read them | done | [#65](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/65) | written at the time |  |
 | [AIPB-38](./AIPB-38.md) | Tokens and cost of each Claude review, readable on a phone | done | [#66](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/66) | written at the time |  |
-| [AIPB-39](./AIPB-39.md) | Roll the real MCP server back from the phone | open |  | written at the time |  |
+| [AIPB-39](./AIPB-39.md) | Roll the real MCP server back from the phone | done | [#68](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/68) | written at the time |  |

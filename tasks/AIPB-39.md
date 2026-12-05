@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
 **ADR:** none — one manual workflow on top of the existing deploy, easy to remove
-**Status:** open
+**Status:** done — [PR #68](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/68), closed 2026-12-05
 **Source:** written at the time
 **Related:** [AIPB-26](./AIPB-26.md) (the CI deploy), `PLAN.md` → Next up "Release ≠ deploy", [`docs/ci.md`](../docs/ci.md)
 
