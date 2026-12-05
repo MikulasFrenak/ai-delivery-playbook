@@ -67,6 +67,11 @@
 
 See [`docs/future-considerations.md`](./docs/future-considerations.md) — the existing home for ideas raised and deliberately deferred (5th "Reference Architectures" level, a Principles/constitution doc, wrapping individual skills as typed MCP tools). Not duplicated here; that doc is the durable record and already follows the same "not a roadmap promise" framing this section would use.
 
+- **Telemetry for AI use and the MCP server** (decided 2026-12-05 to park, not build now). Two parts, checked against the docs but not run:
+  - *Tokens and cost of the CI review into Grafana Cloud.* Claude Code exports `claude_code.token.usage` and `claude_code.cost.usage` over OTLP from environment variables, so the `claude-review` job could send them. Works on Grafana's free tier; Grafana accepting them is likely but unconfirmed. Needs a Grafana account and an OTLP token the person stores as a secret. [AIPB-38](./tasks/AIPB-38.md)'s "Review usage" comment already shows the numbers per PR, so this only adds history across PRs.
+  - *Traces and logs from the MCP server Worker.* A `[observability.traces]` block plus a destination made in the Cloudflare dashboard. Cloudflare lists trace and log export as Workers Paid only (beta), and the Worker is on Free. It would also have to be settled against ADR-0003 (proposed, on the AIPB-37 branch), which gives the Worker's observability settings to OpenTofu.
+  - Revisit when: the Worker moves to Paid for another reason, or the per-PR review comments stop being enough to see cost over time.
+
 ## Decision points
 
 - **`/github-actions-setup`'s next adoption:** the first ran on Cloudflare Pages (`examples/AIPB-24.md`). The second, this repo's own (AIPB-26), ran on Workers, adding a testing deploy per PR. Its preview alias, deploy and token check held on their first runs. When it reaches a host outside Cloudflare (Vercel, Netlify), check the deploy table's commands there and fix the skill where they don't hold.
