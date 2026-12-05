@@ -40,6 +40,11 @@ The live part (principle IV): the playbook's own first two ADRs are written in t
 and ADR reads in `/create-task` (Steps 4–6), `/implement-task` (Steps 1b and 4) and `/review-pr` (Step 4). Registered everywhere
 `CONTRIBUTING.md` asks, plus the feature-delivery workflow and vocabulary.
 
+Follow-up on the same PR, asked 2026-12-05: `/adr` got explicit modes (new, revise, supersede, amend for an extension only,
+deprecate, backfill); its template is also kept as `docs/adr/template.md`, and `check-docs.mjs` fails when the two drift;
+the Bugfix and Chore task templates got the `**ADR:**` line; this repo got `.github/pull_request_template.md` (with a
+Decisions section), and `/commit` and `/pr-update` fill a repo's PR/MR template when creating one.
+
 ## Open Questions
 
 - Should the CI docs check validate ADR files (status line, index row)? **Answered: not now.** Add it the first time an index row is actually missed (principle IV).

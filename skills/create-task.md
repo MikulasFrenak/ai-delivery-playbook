@@ -259,6 +259,7 @@ _Add non-obvious decisions here as you discover them during implementation._
 
 **Ticket:** [ticket URL]
 **Type:** Bugfix
+**ADR:** — (or links to the ADRs this ticket relies on, writes, supersedes or amends)
 **Status:** open
 
 ---
@@ -330,6 +331,7 @@ _Add findings here as you investigate and implement._
 
 **Ticket:** [ticket URL]
 **Type:** Chore
+**ADR:** — (or links to the ADRs this ticket relies on, writes, supersedes or amends)
 **Status:** open
 
 ---

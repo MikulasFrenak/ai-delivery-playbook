@@ -1,7 +1,7 @@
 ---
 name: adr
 disable-model-invocation: true
-description: Writes an architecture decision record in docs/adr/ — context, considered options, the decision and all its consequences — for a decision that is hard to reverse, outlives its ticket, crosses a boundary or weighed real alternatives. Also supersedes or amends an accepted ADR with a new one, since an accepted ADR's body never changes. Drafts as proposed; a person accepts. NEVER auto-invoke — only run when user explicitly types /adr.
+description: Writes an architecture decision record in docs/adr/ — context, considered options, the decision and all its consequences — for a decision that is hard to reverse, outlives its ticket, crosses a boundary or weighed real alternatives. Six modes: a new ADR, revising a proposed one, superseding or amending an accepted one with a new ADR (an accepted body never changes), deprecating one, or backfilling a decision already followed. Drafts as proposed; a person accepts. NEVER auto-invoke — only run when user explicitly types /adr.
 ---
 
 # adr — Record an Architecture Decision
@@ -13,6 +13,21 @@ A task file records one change. An ADR records a decision about the system that 
 Run it when [`/create-task`](./create-task.md) Step 5 flags a decision as ADR-worthy, when a person asks for one, or to backfill a decision the repo already follows.
 
 **Never auto-invoke.** An ADR binds later work, so a person starts it and a person accepts it.
+
+## Modes
+
+Pick one in Step 3. The person can name it (`/adr supersede 0002`); otherwise Step 2 decides.
+
+| Mode | When | Result |
+|---|---|---|
+| **new** | A decision no ADR covers yet | A new ADR, `proposed` |
+| **revise** | The ADR is still `proposed` and the draft needs changes | The same file, edited in place. Nothing else changes |
+| **supersede** | An accepted ADR's decision is **replaced** | A new ADR; the old one's Status becomes `superseded by ADR-NNNN` |
+| **amend** | An accepted ADR still holds and needs only an **extension**: a rule, an exception, a wider or narrower scope | A new ADR that amends it; the old one stays `accepted` and gets `Amended by ADR-NNNN` on its `**Related:**` line |
+| **deprecate** | An accepted ADR no longer applies and nothing replaces it (the part of the system is gone) | No new ADR; the old one's Status becomes `deprecated YYYY-MM-DD` with a one-line reason |
+| **backfill** | A decision the repo already follows was never written down | A new ADR with `**Source:** reconstructed from …`, containing only what those sources state |
+
+An accepted or rejected ADR is never edited to "just add a line". If the addition changes what the decision means, it's **amend**; if it changes the decision, it's **supersede**.
 
 ---
 
@@ -57,10 +72,10 @@ Read `docs/adr/README.md` and every accepted ADR that touches the same area (gre
 
 If `docs/adr/` doesn't exist yet, the first ADR is the one adopting ADRs; create the folder and the index (Step 6) with it.
 
-### Step 3: Pick the kind and the number
+### Step 3: Pick the mode and the number
 
-- **New**, **supersedes ADR-NNNN** or **amends ADR-NNNN**, from Step 2
-- Next number, across every branch, since a draft on another branch already owns its number:
+- The mode, from the Modes table and Step 2. For **revise**, edit the proposed file and skip to Step 6. For **deprecate**, confirm the reason with the person, then go straight to Step 6
+- For a mode that creates a file, the next number, across every branch, since a draft on another branch already owns its number:
   ```bash
   git fetch --quiet origin
   { ls docs/adr; git log --all --format= --name-only -- docs/adr; } 2>/dev/null \
@@ -78,8 +93,8 @@ From the inputs, write down the forces (technical, team, cost, time), two or thr
 # ADR-NNNN — <Short noun phrase>
 
 **Status:** proposed
-**Task:** [TICKET-ID](../../tasks/TICKET-ID.md) (or —)
-**Related:** Supersedes [ADR-NNNN](./NNNN-….md) / Amends [ADR-NNNN](./NNNN-….md) (or —)
+**Task:** [TICKET-ID](../../tasks/<TICKET-ID>.md) (or —)
+**Related:** Supersedes [ADR-NNNN](./<NNNN-title>.md) / Amends [ADR-NNNN](./<NNNN-title>.md) (or —)
 **Source:** written at the time (or: reconstructed from <file / PR / commit>)
 
 ## Context
@@ -106,14 +121,16 @@ We will <decision, full sentences, active voice>, because <the deciding reason>.
 <Optional. How a reviewer or a check can tell the decision is followed.>
 ```
 
-Keep it to about one page. Link sources rather than copying them.
+Keep it to about one page. Link sources rather than copying them. The same template is kept as `docs/adr/template.md` for people writing an ADR by hand; this repo's CI checks that the two match.
 
 ### Step 6: Index and links
 
-1. Add a row to `docs/adr/README.md`: number, title, status, task. Create the index if it's missing, with a one-line pointer to `docs/architecture-decisions.md`
+1. Add a row to `docs/adr/README.md`: number, title, status, task. If the log is new, create the index with a one-line pointer to `docs/architecture-decisions.md`, and `docs/adr/template.md` with the template from Step 5
 2. In the task file, add or extend the `**ADR:**` line under the header
 3. **Supersedes:** change the old ADR's Status line to `superseded by [ADR-NNNN](./NNNN-….md) YYYY-MM-DD` and its index row. Nothing else in it
 4. **Amends:** add `Amended by [ADR-NNNN](./NNNN-….md)` to the old ADR's `**Related:**` line. Its status stays `accepted`
+5. **Deprecate:** change the ADR's Status line to `deprecated YYYY-MM-DD — <one-line reason>` and its index row. Nothing else in it
+6. **Revise:** if the title changed, update the index row
 
 The superseded or amended ADR changes in the same PR as the new one, so the log never points one way only.
 

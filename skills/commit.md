@@ -244,7 +244,7 @@ Skip this step silently if the branch is `trivial/` (no ticket ID).
 
 If the user confirms, build the description before creating it:
 
-1. Start from the commit message body.
+1. Start from the repo's PR/MR template if it has one (where to look: [`/pr-update`](./pr-update.md) Step 6), filling its headings from the commit body and the task file; otherwise from the commit message body.
 2. Check for new test spec files: `git diff --name-only --diff-filter=A | grep -E '\.spec\.(ts|tsx|js)$'`
 3. If new spec files exist, append a **New tests** section listing each spec file and its test case names (e.g. `grep -h "test(\|it("  <spec-files>`).
 

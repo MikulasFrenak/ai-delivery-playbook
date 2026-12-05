@@ -30,7 +30,7 @@ Otherwise, Architecture Notes in the task file are enough. Don't write ADRs for 
 
 ## The format
 
-Nygard's original five parts ([Documenting Architecture Decisions, 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)), plus the "Considered options" section from [MADR](https://adr.github.io/madr/), because the options are where "why not X?" gets answered. The template is in [`/adr`](../skills/adr.md) Step 5.
+Nygard's original five parts ([Documenting Architecture Decisions, 2011](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)), plus the "Considered options" section from [MADR](https://adr.github.io/madr/), because the options are where "why not X?" gets answered. The template is in [`/adr`](../skills/adr.md) Step 5, and the same text is [`docs/adr/template.md`](./adr/template.md) for writing one by hand; CI fails if the two drift. `/adr`'s Modes table maps each change below (revise, supersede, amend, deprecate, backfill) to what it does to the files.
 
 - **Title:** a short noun phrase. "Merge pull requests with merge commits", not "Merge strategy".
 - **Status:** see below.

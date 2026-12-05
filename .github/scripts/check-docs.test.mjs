@@ -47,6 +47,18 @@ test("reports bad frontmatter, a missing registration and a dead link, each by f
   }
 });
 
+test("reports an ADR template that drifted from the skill's", () => {
+  const dir = scratchCopy();
+  try {
+    appendFileSync(join(dir, "docs/adr/template.md"), "\n## An extra section\n");
+    const result = run(dir);
+    assert.equal(result.status, 1);
+    assert.ok(result.stderr.includes("docs/adr/template.md: differs from the template in skills/adr.md Step 5"), result.stderr);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("ignores links inside code, and the two kinds that point nowhere on purpose", () => {
   const dir = scratchCopy();
   try {

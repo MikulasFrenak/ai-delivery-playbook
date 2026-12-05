@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-This repo's decision log: one file per decision that reaches past a single ticket. The rules (when to write one, statuses, what may change after acceptance) are in [`docs/architecture-decisions.md`](../architecture-decisions.md); [`/adr`](../../skills/adr.md) writes them.
+This repo's decision log: one file per decision that reaches past a single ticket. The rules (when to write one, statuses, what may change after acceptance) are in [`docs/architecture-decisions.md`](../architecture-decisions.md); [`/adr`](../../skills/adr.md) writes them, from the same template as [`template.md`](./template.md) here, which you can copy to write one by hand.
 
 An accepted ADR's body never changes. A later decision supersedes it (replaces it) or amends it (adds to it), and both are listed here.
 
