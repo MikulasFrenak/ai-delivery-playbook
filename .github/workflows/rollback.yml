@@ -1,0 +1,69 @@
+# Rolls the real MCP server back to an earlier Worker version, started by hand from the Actions tab.
+# Leave the version empty to list recent deployments, then run again with a version ID. See docs/ci.md.
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_id:
+        description: "Version ID to roll back to. Leave empty to list recent deployments instead."
+        required: false
+        type: string
+      reason:
+        description: "Why (kept in the deployment's message)"
+        required: false
+        type: string
+        default: "manual rollback"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: Roll back the real server
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://ai-delivery-playbook.mikulas-frenak.workers.dev/mcp
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      VERSION_ID: ${{ inputs.version_id }}
+      REASON: ${{ inputs.reason }}
+    defaults:
+      run:
+        working-directory: mcp-server/remote
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: List recent deployments
+        if: env.VERSION_ID == ''
+        run: |
+          {
+            echo '### Recent deployments (newest first)'
+            echo 'Run **Rollback** again with one of these version IDs.'
+            echo '```'
+            npx --yes wrangler@4.156.0 deployments list
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Roll back
+        if: env.VERSION_ID != ''
+        run: |
+          if ! [[ "$VERSION_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+            echo "::error::'$VERSION_ID' is not a version ID (a UUID)."; exit 1
+          fi
+          npx --yes wrangler@4.156.0 rollback "$VERSION_ID" --message "$REASON" --yes
+          echo "Rolled back to $VERSION_ID. The next merge to main deploys main again; revert the change to keep this." >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Smoke-test the real server
+        if: env.VERSION_ID != ''
+        working-directory: .
+        run: .github/scripts/smoke-test.sh https://ai-delivery-playbook.mikulas-frenak.workers.dev/mcp

@@ -1,4 +1,4 @@
-# AIPB-38 — Tokens and cost of each Claude review, readable on a phone
+# AIPB-38 — Tokens and cost of each Claude review
 
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
@@ -11,7 +11,7 @@
 
 ## What & Why
 
-Each `claude-review` run is a paid session, and nothing shows what one costs. The maintainer asked (2026-12-05) for token counting as a first step toward monitoring AI use, and for work he can run and check from the GitHub mobile app alone. It also gives AIPB-30's open question a number: a delta re-review should cost less than the first review.
+Each `claude-review` run is a paid session, and nothing shows what one costs. The maintainer asked (2026-12-05) for token counting as a first step toward monitoring AI use. It also gives AIPB-30's open question a number: a delta re-review should cost less than the first review.
 
 The action writes an execution file with the run's messages; its last `result` message carries the cost, turns, duration and per-model token counts. A small script turns that into a PR comment and a job-summary table. No new secret, no external service.
 
@@ -21,7 +21,7 @@ The action writes an execution file with the run's messages; its last `result` m
 - [x] With a subscription token the cost is marked as a list-price estimate
 - [x] A run with no result message says so instead of failing the job silently
 - [x] The script has tests, run in CI; `check-docs.mjs` passes
-- [ ] Ran live once (not yet: needs the label added on the PR) on a PR from the mobile app (label added there), and the comment was read there
+- [ ] Ran live once on a PR with the `claude-review` label (not yet), and the comment was read
 
 ## What was built
 
