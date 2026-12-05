@@ -47,3 +47,4 @@ One file per ticket of this repo's own work. Each is the ticket's spec and plan 
 | [AIPB-36](./AIPB-36.md) | /adr: architecture decision records, and the skills that read them | done | [#65](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/65) | written at the time |  |
 | [AIPB-38](./AIPB-38.md) | Tokens and cost of each Claude review | done | [#66](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/66) | written at the time |  |
 | [AIPB-39](./AIPB-39.md) | Roll the real MCP server back by hand | done | [#68](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/68) | written at the time |  |
+| [AIPB-40](./AIPB-40.md) | Feature flags: release is not deploy, with one live run on the MCP server | open |  | written at the time |  |
