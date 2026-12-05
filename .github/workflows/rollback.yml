@@ -1,4 +1,4 @@
-# Rolls the real MCP server back to an earlier Worker version, started by hand (works from the GitHub mobile app).
+# Rolls the real MCP server back to an earlier Worker version, started by hand from the Actions tab.
 # Leave the version empty to list recent deployments, then run again with a version ID. See docs/ci.md.
 name: Rollback
 

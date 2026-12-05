@@ -1,4 +1,4 @@
-# AIPB-39 — Roll the real MCP server back from the phone
+# AIPB-39 — Roll the real MCP server back by hand
 
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature
@@ -11,7 +11,7 @@
 
 ## What & Why
 
-A merge to `main` deploys the real server, and the only way back was a manual `wrangler` run on a computer. The maintainer wants the operations he can do with only a phone (2026-12-05). Rollback is the first one: a workflow started by hand in the GitHub mobile app, using the deploy token already in CI.
+A merge to `main` deploys the real server, and the only way back was a manual `wrangler` run on a computer. The maintainer asked for a rollback that needs no local setup (2026-12-05): a workflow started by hand from the Actions tab, using the deploy token already in CI.
 
 ## Acceptance Criteria
 
@@ -19,7 +19,7 @@ A merge to `main` deploys the real server, and the only way back was a manual `w
 - [ ] Run with a version ID, it rolls the real server back to that version and the same MCP call as after a deploy passes
 - [ ] It runs only from `main`, only with a UUID as the version, and never at the same time as a deploy
 - [ ] `docs/ci.md` says how to run it, what it doesn't restore, and that a revert is what makes it stick
-- [ ] Ran live once from the mobile app, rolling back and then forward again
+- [ ] Ran live once, rolling back and then forward again
 
 ## What was built
 
@@ -27,7 +27,7 @@ A merge to `main` deploys the real server, and the only way back was a manual `w
 
 ## Open Questions
 
-- Should the `production` environment get a required reviewer, so a rollback or a deploy needs a tap from a person on the phone? A repo setting, not code.
+- Should the `production` environment get a required reviewer, so a rollback or a deploy needs an approval from a person? A repo setting, not code.
 - The deployments list is shown as text. Picking the previous version automatically would need its JSON output read from a real run.
 
 ## Architecture Notes

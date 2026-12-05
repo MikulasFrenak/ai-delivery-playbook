@@ -51,7 +51,7 @@ It lists every problem at once, in the job's summary:
 
 ## Rolling back
 
-Run it from the GitHub mobile app: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
+Run it from the Actions tab: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
 environment, so a required reviewer on that environment applies, and it never overlaps a deploy.
 
 1. **Find the version.** Run it with the version empty: the job summary lists the recent deployments with their version
@@ -131,7 +131,7 @@ If it fails within seconds at `$0`, the credential was refused. Store it again a
 
 After each review, the job reads the run's execution file with `.github/scripts/review-usage.mjs` and posts one comment
 on the PR: the cost, turns and minutes, and a row per model with input, output and cache tokens. The same table goes in
-the job summary. It's a PR comment so it can be read in the GitHub mobile app, and a re-review's comment sits next to
+the job summary. It's a PR comment, and a re-review's comment sits next to
 the first one's, so the two can be compared. With a subscription token (`CLAUDE_CODE_OAUTH_TOKEN`) the cost is the list
 price of those tokens, an estimate, since a subscription isn't billed per token. On this public repo the numbers are
 public too.
