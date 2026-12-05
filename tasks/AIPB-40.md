@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature (doc)
 **ADR:** none
-**Status:** open
+**Status:** done — [PR #69](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/69), closed 2026-12-05
 **Source:** written at the time
 **Related:** `PLAN.md` → Next up "Release ≠ deploy", [`lifecycle/release.md`](../lifecycle/release.md), [AIPB-39](./AIPB-39.md) (rollback), [`skills/implement-task.md`](../skills/implement-task.md) (step 5b)
 
