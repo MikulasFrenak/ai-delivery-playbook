@@ -8,3 +8,10 @@ mcp-server/remote/skills-data.js
 # Claude Code local-only state — see CLAUDE.md's Claude Code Settings section
 .claude/settings.local.json
 .claude/worktrees/
+
+# OpenTofu working files and local state (infra/README.md). The provider lock file is committed
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/generated.tf
