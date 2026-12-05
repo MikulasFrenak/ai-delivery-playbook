@@ -10,6 +10,7 @@ runs when:
 | A PR to `main` is opened, edited, updated or (un)labelled | **Description, tests, ticket:** the PR's paperwork (below). | `pr-hygiene.yml` |
 | A push to `main` (a merged PR) | The same check, then **Deploy to the real server** (`https://ai-delivery-playbook.mikulas-frenak.workers.dev/mcp`) and the same MCP call against it. A failing check deploys nothing. | `ci.yml` |
 | A push to `main` | **Notify review-spa**, so its case-study numbers follow this repo. | `notify-review-spa.yml` |
+| **Rollback** is run by hand (Actions → Rollback → Run workflow) | **Rollback of the real server** to an earlier Worker version, then the same MCP call. See "Rolling back" below. | `rollback.yml` |
 | The `claude-review` label is added to a PR from this repo | **Claude review:** read-only, posted as inline comments and a summary. | `claude-review.yml` |
 
 Fork PRs get the check and hygiene, but no testing deploy or review: GitHub gives them no secrets, and their code
@@ -47,6 +48,23 @@ It lists every problem at once, in the job's summary:
   - an authentication error means the token lacks Workers Scripts · Edit.
 
   Then re-run the failed job.
+
+## Rolling back
+
+Run it from the GitHub mobile app: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
+environment, so a required reviewer on that environment applies, and it never overlaps a deploy.
+
+1. **Find the version.** Run it with the version empty: the job summary lists the recent deployments with their version
+   IDs. Pick the last good one. (The dashboard also lists versions: Workers → ai-delivery-playbook → Deployments.)
+2. **Roll back.** Run it again with that version ID and a reason. It calls `wrangler rollback`, which makes that version
+   serve 100% of traffic, then calls the server once to check it answers.
+3. **Make it stick.** A rollback changes what is deployed, not `main`. The next merge deploys `main` again, so revert the
+   bad change in a PR.
+
+What it doesn't restore: data and bindings are untouched. Cloudflare keeps the 100 most recent versions, drops ones older
+than 30 days, and refuses a rollback across a Durable Object class change or to a version whose bound resource is gone;
+this server has neither. Not yet proven: a real run. The command's flags were read from `wrangler rollback --help`
+(4.156.0), and the deployments list's output was not parsed, only shown.
 
 ## One-time setup (repo admin)
 
