@@ -5,7 +5,7 @@ runs when:
 
 | Event | What runs | Workflow |
 |---|---|---|
-| A PR to `main` is opened or updated | **MCP tests, skill rules, links:** both MCP server smoke tests, then `.github/scripts/check-docs.mjs`. It checks every skill's frontmatter, every skill's registration in `AGENTS.md` and `architecture.md` (`CONTRIBUTING.md` → "Register it in three places"), and every relative link. | `ci.yml` |
+| A PR to `main` is opened or updated | **MCP tests, skill rules, links:** both MCP server smoke tests, then `.github/scripts/check-docs.mjs`. It checks every skill's frontmatter, every skill's registration in `AGENTS.md` and `architecture.md` (`CONTRIBUTING.md` → "Register it in three places"), that `docs/adr/template.md` matches the template in `skills/adr.md`, and every relative link. | `ci.yml` |
 | …then, for a PR from this repo | **Testing deploy:** the checked bundle goes up as a preview version of the MCP server at the PR's own address, `https://pr-<n>-ai-delivery-playbook.<subdomain>.workers.dev/mcp`, and one MCP call checks it answers. The real server isn't touched. | `ci.yml` |
 | A PR to `main` is opened, edited, updated or (un)labelled | **Description, tests, ticket:** the PR's paperwork (below). | `pr-hygiene.yml` |
 | A push to `main` (a merged PR) | The same check, then **Deploy to the real server** (`https://ai-delivery-playbook.mikulas-frenak.workers.dev/mcp`) and the same MCP call against it. A failing check deploys nothing. | `ci.yml` |

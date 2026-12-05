@@ -129,6 +129,7 @@ Now that the task type and requirements are clear, gather context before touchin
 1. Repo-root conventions doc (e.g. `/CLAUDE.md`) — monorepo-wide conventions
 2. Any cross-cutting rules doc (e.g. `/.claude/CLAUDE.md`) — branching, testing infrastructure, research policy
 3. `<package-root>/CLAUDE.md` — package-specific overrides, gotchas, and paths
+4. The repo's decision log, if it has one (`docs/adr/README.md`): read every `accepted` ADR that touches the area of this ticket. They are constraints like the convention docs, see [`docs/architecture-decisions.md`](../docs/architecture-decisions.md)
 
 **Search the web** for current best practices, recent guides, and known pitfalls relevant to this specific task. Do not rely solely on training knowledge — the ecosystem moves fast and patterns evolve.
 
@@ -136,6 +137,7 @@ Now that the task type and requirements are clear, gather context before touchin
 - For each option: 1–2 sentences on what it is, its main trade-off, and when it fits this situation
 - State clearly which one you recommend and why
 - Note any conflict with project conventions (repo convention docs override external best practices)
+- Name any option that contradicts an accepted ADR. Choosing it means a new ADR that supersedes that one, so say so; the person decides
 
 **Wait for the user's go-ahead** on the approach before proceeding to Step 5.
 
@@ -169,6 +171,11 @@ Before writing the file, read enough code to give real answers. Do not fill in p
 - If this ticket changes behavior an earlier task file specified, list it on a `**Related:**` line in the new file, and add this ticket's ID to that earlier file's `**Updated by:**` line (or `**Superseded by:**` if this replaces its decision outright) as part of this ticket's own PR. Don't edit the earlier file's content — it records what was true then.
 - If this ticket is a corrective action from a post-mortem in `<package-root>/tasks/postmortems/`, add a `**Postmortem:**` line linking it, and put this ticket's ID and task-file link on that action's line in the post-mortem (per `AGENTS.md` → Task file lifecycle).
 
+**Always do — architecture decisions** (only if the repo has `docs/adr/`):
+- Grep `docs/adr/` for ADRs about the same module, technology or contract. List the accepted ones the plan relies on, and any it supersedes or amends, on the task file's `**ADR:**` line.
+- Run the four trigger questions from [`docs/architecture-decisions.md`](../docs/architecture-decisions.md) on the chosen approach: hard to reverse, outlives the ticket, crosses a boundary, real alternatives weighed. If any is yes, add an acceptance criterion "ADR-NNNN written with [`/adr`](./adr.md) and accepted", and keep the task file's Architecture Notes to a link, not a second copy of the reasoning.
+- Never plan an edit to an accepted ADR's body. A changed decision is a new ADR that supersedes or amends it.
+
 **Always do — principles check** (only if the repo has a `CONSTITUTION.md`):
 - Check the plan against each principle's must-rules. If the plan breaks one, change the plan. If it can't comply, name the principle and why under Open Questions, so the person decides; changing the principle itself is an amendment with its own ticket.
 
@@ -196,6 +203,7 @@ Fill in **every field** from Steps 2 and 4. Do not leave placeholder text (`...`
 **Design (UX flows):** [UX link or —]
 **Design (UI / implementation):** [UI link or —]
 **Feature flag:** `flag_name_here` (or — if none)
+**ADR:** — (or links to the ADRs this ticket relies on, writes, supersedes or amends)
 **Status:** open
 
 ---
@@ -251,6 +259,7 @@ _Add non-obvious decisions here as you discover them during implementation._
 
 **Ticket:** [ticket URL]
 **Type:** Bugfix
+**ADR:** — (or links to the ADRs this ticket relies on, writes, supersedes or amends)
 **Status:** open
 
 ---
@@ -322,6 +331,7 @@ _Add findings here as you investigate and implement._
 
 **Ticket:** [ticket URL]
 **Type:** Chore
+**ADR:** — (or links to the ADRs this ticket relies on, writes, supersedes or amends)
 **Status:** open
 
 ---
@@ -354,6 +364,7 @@ Tell the user:
 - Where the file was written: `<package-root>/tasks/TICKET-ID.md`
 - A brief summary of what the implementation plan contains
 - Any open questions that need an answer before implementation can start
+- Whether the plan needs an ADR (Step 5), and which accepted ADRs it relies on
 - Any notable structural quirks in the target module (e.g. legacy wrapper/composition patterns) that a downstream `/implement-task` run should account for
 
 If this ticket promotes an item out of the repo's root `PLAN.md` "Next up" list, run [`/plan-update`](./plan-update.md) afterward to note the ticket ID against that entry — see `PLAN.md`'s own rule against duplicating task-file detail there.

@@ -60,6 +60,7 @@ Now that the ticket content is known, search for the best way to solve this befo
 - For each option: 1–2 sentences on what it is, its main trade-off, and when it fits
 - State which one you recommend and why
 - Note any conflict with what the convention docs say (project conventions take precedence over general best practices)
+- Note any option that contradicts an accepted ADR in `docs/adr/` (if the repo has one). Choosing it needs a new ADR that supersedes it, see [`/adr`](./adr.md)
 
 **Wait for the user's go-ahead** on the chosen approach before proceeding.
 
@@ -99,6 +100,8 @@ Treat the resulting design brief/context as the source of truth for implementati
 - **Routing** — single-route or multi-route; how this package references routes in other packages/modules (should be a shared enum/constants file, never a hardcoded path string)
 - **Overlay/z-index conventions** — if this is a micro-frontend or otherwise composed app, check whether the package documents a known stacking-context gotcha (see the Overlays example in `CLAUDE.md`) before reaching for `createPortal`
 - **API client** — is a generated client already published for the endpoints this task needs? If not, what's the fallback (a placeholder HTTP client, a local stub)?
+
+**Read the ADRs the task file links** on its `**ADR:**` line, and any accepted ADR in `docs/adr/` about the code you're about to change. If the implementation turns out to need something an accepted ADR rules out, stop and tell the user: either the approach changes, or a new ADR supersedes or amends the old one ([`/adr`](./adr.md)) before the code does. Never work around an ADR silently, and never edit an accepted one. If the task file has an acceptance criterion for a new ADR, it's written and accepted before Step 11.
 
 If any of these aren't documented in the package's `CLAUDE.md`, that's a gap — note it as an open question, and consider adding the answer back to that `CLAUDE.md` once you've worked it out, so the next task doesn't re-derive it.
 

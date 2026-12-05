@@ -33,6 +33,7 @@ branch-cleanup
 code-doc
 public-repo-check
 generate-agents-md
+adr
 diagram
 mermaid-diagram
 figjam-diagram

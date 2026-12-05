@@ -194,7 +194,7 @@ curl -s -u "<user>:<app-password>" -X PUT \
 
 Confirm success by printing the PR/MR id and number of rows added.
 
-**If this run is creating a new PR/MR instead (Step 2's fallback, user confirmed)** — create it, using the same title convention and host commands as [`commit.md`](./commit.md) Step 5, with `/tmp/pr_desc_update.md` as the description body:
+**If this run is creating a new PR/MR instead (Step 2's fallback, user confirmed)** — create it, using the same title convention and host commands as [`commit.md`](./commit.md) Step 5, with `/tmp/pr_desc_update.md` as the description body. **If the repo has a PR/MR template**, start from it instead of a bare table: GitHub `.github/pull_request_template.md` (or `docs/` / root, or a `PULL_REQUEST_TEMPLATE/` folder), GitLab `.gitlab/merge_request_templates/Default.md`, Azure DevOps `.azuredevops/pull_request_template.md`. Fill each heading from the task file and the diff, put the changes table under its "What" heading, and drop only sections the template marks optional. A PR created through an API, or through a CLI given its own body, doesn't get the template applied, so this step is what applies it:
 
 ```bash
 # GitHub

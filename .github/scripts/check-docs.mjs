@@ -30,6 +30,13 @@ for (const file of readdirSync(join(ROOT, "skills")).filter((f) => f.endsWith(".
   if (!architecture.includes(name)) problems.push(`${path}: missing from architecture.md's Level 1 list`);
 }
 
+// The ADR template kept for people (docs/adr/template.md) matches the one /adr writes (skills/adr.md, Step 5).
+const adrSkill = read("skills/adr.md").match(/### Step 5: Write the ADR\n\n```markdown\n([\s\S]*?)```\n/)?.[1];
+if (!adrSkill) problems.push("skills/adr.md: no ```markdown template under \"Step 5: Write the ADR\"");
+else if (!existsSync(join(ROOT, "docs/adr/template.md")) || read("docs/adr/template.md") !== adrSkill) {
+  problems.push("docs/adr/template.md: differs from the template in skills/adr.md Step 5; copy it over");
+}
+
 // Relative links resolve. Code blocks and inline code are skipped: templates show links that aren't meant to resolve.
 // Two kinds of link are allowed to point nowhere, on purpose:
 const INTENTIONAL = [
@@ -58,4 +65,4 @@ if (problems.length) {
   console.error(`${problems.length} problem(s):\n${problems.map((p) => `- ${p}`).join("\n")}`);
   process.exit(1);
 }
-console.log("OK — every skill's frontmatter and registration, and every relative link, check out.");
+console.log("OK — every skill's frontmatter and registration, the ADR template, and every relative link check out.");
