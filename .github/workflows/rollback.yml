@@ -1,12 +1,12 @@
 # Rolls the real MCP server back to an earlier Worker version, started by hand from the Actions tab.
-# Leave the version empty to list recent deployments, then run again with a version ID. See docs/ci.md.
+# Leave the version empty to list recent deployments, then run again with `previous` or a version ID. See docs/ci.md.
 name: Rollback
 
 on:
   workflow_dispatch:
     inputs:
       version_id:
-        description: "Version ID to roll back to. Leave empty to list recent deployments instead."
+        description: "`previous` (the version before the current one) or a version ID. Leave empty to list recent deployments instead."
         required: false
         type: string
       reason:
@@ -44,25 +44,31 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: List recent deployments
+      - name: Read the recent deployments
+        run: npx --yes wrangler@4.156.0 deployments list > "$RUNNER_TEMP/deployments.txt"
+      - name: Show them
         if: env.VERSION_ID == ''
+        working-directory: .
         run: |
           {
-            echo '### Recent deployments (oldest first, the newest is last)'
-            echo 'Run **Rollback** again with one of these version IDs.'
-            echo '```'
-            npx --yes wrangler@4.156.0 deployments list
-            echo '```'
+            echo '### Recent deployments (newest first)'
+            echo 'Run **Rollback** again with `previous`, or with one of these version IDs.'
+            echo
+            node .github/scripts/deployments.mjs table "$RUNNER_TEMP/deployments.txt"
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Roll back
         if: env.VERSION_ID != ''
-        run: |
-          if ! [[ "$VERSION_ID" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
-            echo "::error::'$VERSION_ID' is not a version ID (a UUID)."; exit 1
-          fi
-          npx --yes wrangler@4.156.0 rollback "$VERSION_ID" --message "$REASON" --yes
-          echo "Rolled back to $VERSION_ID. The next merge to main deploys main again; revert the change to keep this." >> "$GITHUB_STEP_SUMMARY"
         shell: bash
+        run: |
+          target="$VERSION_ID"
+          if [ "$target" = "previous" ]; then
+            target="$(node ../../.github/scripts/deployments.mjs previous "$RUNNER_TEMP/deployments.txt")"
+          fi
+          if ! [[ "$target" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+            echo "::error::'$target' is not a version ID (a UUID) or 'previous'."; exit 1
+          fi
+          npx --yes wrangler@4.156.0 rollback "$target" --message "$REASON" --yes
+          echo "Rolled back to \`$target\`. The next merge to main deploys main again; revert the change to keep this." >> "$GITHUB_STEP_SUMMARY"
       - name: Smoke-test the real server
         if: env.VERSION_ID != ''
         working-directory: .

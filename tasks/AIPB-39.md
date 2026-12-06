@@ -5,6 +5,7 @@
 **ADR:** none — one manual workflow on top of the existing deploy, easy to remove
 **Status:** done — [PR #68](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/68), closed 2026-12-05
 **Source:** written at the time
+**Updated by:** [AIPB-41](./AIPB-41.md)
 **Related:** [AIPB-26](./AIPB-26.md) (the CI deploy), `PLAN.md` → Next up "Release ≠ deploy", [`docs/ci.md`](../docs/ci.md)
 
 ---

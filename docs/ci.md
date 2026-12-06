@@ -21,7 +21,7 @@ shouldn't reach a deploy.
 ```bash
 node mcp-server/test.js
 (cd mcp-server/remote && node build.js && node test.js)
-node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs .github/scripts/review-usage.test.mjs
+node .github/scripts/check-docs.mjs && node --test .github/scripts/check-docs.test.mjs .github/scripts/review-usage.test.mjs .github/scripts/deployments.test.mjs
 ```
 
 ## PR hygiene
@@ -54,17 +54,20 @@ It lists every problem at once, in the job's summary:
 Run it from the Actions tab: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
 environment, so a required reviewer on that environment applies, and it never overlaps a deploy.
 
-1. **Find the version.** Run it with the version empty: the job summary lists the ten most recent deployments with their version
-   IDs, oldest first, so the newest is at the bottom. Pick the last good one. (The dashboard also lists versions: Workers → ai-delivery-playbook → Deployments.)
-2. **Roll back.** Run it again with that version ID and a reason. It calls `wrangler rollback`, which makes that version
-   serve 100% of traffic, then calls the server once to check it answers.
+1. **The usual case: go back one.** Run it with `previous` and a reason. It picks the version before the current
+   deployment, calls `wrangler rollback` to make it serve 100% of traffic, then calls the server once to check it answers.
+2. **Another version.** Run it with the version empty: the job summary lists the ten most recent deployments, newest
+   first, with their version IDs, dates and messages. Run it again with the ID of the last good one. (The dashboard also
+   lists versions: Workers → ai-delivery-playbook → Deployments.) `previous` refuses a split (gradual) current deployment,
+   or a history with nothing earlier, and says so; give an ID then.
 3. **Make it stick.** A rollback changes what is deployed, not `main`. The next merge deploys `main` again, so revert the
    bad change in a PR.
 
 What it doesn't restore: data and bindings are untouched. Cloudflare keeps the 100 most recent versions, drops ones older
 than 30 days, and refuses a rollback across a Durable Object class change or to a version whose bound resource is gone;
-this server has neither. Not yet proven: a real run. The command's flags were read from `wrangler rollback --help`
-(4.156.0), and the deployments list's output was not parsed, only shown.
+this server has neither. Not yet proven: a rollback with a version. The empty run listed ten deployments on 2026-12-05;
+`previous` and the summary table are parsed from that real output (`.github/scripts/deployments.mjs`, tested), and the
+command's flags were read from `wrangler rollback --help` (4.156.0).
 
 ## One-time setup (repo admin)
 

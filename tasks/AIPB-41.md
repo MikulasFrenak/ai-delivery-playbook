@@ -1,0 +1,31 @@
+# AIPB-41 — Rollback: `previous`, and a readable list of versions
+
+**Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
+**Type:** Chore
+**ADR:** none
+**Status:** open
+**Source:** written at the time
+**Related:** [AIPB-39](./AIPB-39.md) (the rollback workflow this changes)
+
+---
+
+## What & Why
+
+The first live run of the rollback workflow (empty version) worked, but a version ID is a 36-character UUID typed by hand into a form, and the list lived only in the run's summary, as wrangler's raw output (2026-12-06). A form can't offer a dynamic list, so the common case, going back one version, should need no ID, and the list should be a table that is easy to read and copy from.
+
+## Acceptance Criteria
+
+- [ ] `previous` rolls back to the version before the current deployment; it refuses, with a clear error, a split current deployment or a history with nothing earlier
+- [ ] The empty run shows a table of the ten recent deployments, newest first, with version, time and message
+- [ ] The parsing has tests, run in CI, on the shape of wrangler's real output; the test data holds no real IDs or account details
+- [ ] `docs/ci.md` describes both ways to choose a version
+- [ ] Ran live once with `previous` (not yet)
+
+## Open Questions
+
+- wrangler prints the ten most recent deployments, so `previous` can't reach further back than that; a version ID can (up to Cloudflare's 100 versions).
+
+## Architecture Notes
+
+- The text output of `wrangler deployments list` is parsed, since its JSON shape was never seen; the parser is tested against output copied from the first run, with the IDs replaced.
+- A GitHub form can't list options from a run, so there is no drop-down; `previous` and the table replace it.
