@@ -50,3 +50,4 @@ One file per ticket of this repo's own work. Each is the ticket's spec and plan 
 | [AIPB-40](./AIPB-40.md) | Feature flags: a tool-agnostic doc for release without deploy | done | [#69](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/69) | written at the time |  |
 | [AIPB-41](./AIPB-41.md) | Rollback: previous, and a readable list of versions | done | [#71](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/71) | written at the time |  |
 | [AIPB-42](./AIPB-42.md) | Rate limiting: a tool-agnostic doc | done | [#72](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/72) | written at the time |  |
+| [AIPB-43](./AIPB-43.md) | Rollback form: previous pre-filled, and where to find a version ID | done | [#73](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/73) | written at the time |  |
