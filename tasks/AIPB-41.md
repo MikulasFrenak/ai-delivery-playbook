@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Chore
 **ADR:** none
-**Status:** open
+**Status:** done — [PR #71](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/71), closed 2026-12-06
 **Source:** written at the time
 **Related:** [AIPB-39](./AIPB-39.md) (the rollback workflow this changes)
 
@@ -15,11 +15,15 @@ The first live run of the rollback workflow (empty version) worked, but a versio
 
 ## Acceptance Criteria
 
-- [ ] `previous` rolls back to the version before the current deployment; it refuses, with a clear error, a split current deployment or a history with nothing earlier
-- [ ] The empty run shows a table of the ten recent deployments, newest first, with version, time and message
-- [ ] The parsing has tests, run in CI, on the shape of wrangler's real output; the test data holds no real IDs or account details
-- [ ] `docs/ci.md` describes both ways to choose a version
+- [x] `previous` rolls back to the version before the current deployment; it refuses, with a clear error, a split current deployment or a history with nothing earlier
+- [x] The empty run shows a table of the ten recent deployments, newest first, with version, time and message
+- [x] The parsing has tests, run in CI, on the shape of wrangler's real output; the test data holds no real IDs or account details
+- [x] `docs/ci.md` describes both ways to choose a version
 - [ ] Ran live once with `previous` (not yet)
+
+## What was built
+
+`.github/scripts/deployments.mjs` (tested in CI) parses wrangler's list; `rollback.yml` takes `previous` or an ID and shows a table when empty; `docs/ci.md` describes both. Not run live with a version yet.
 
 ## Open Questions
 
