@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Chore
 **ADR:** none
-**Status:** open
+**Status:** done — [PR #73](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/73), closed 2026-12-06
 **Source:** written at the time
 **Related:** [AIPB-41](./AIPB-41.md), [AIPB-39](./AIPB-39.md)
 
@@ -15,10 +15,14 @@ After AIPB-41 the usual rollback is `previous`, but the form opens with an empty
 
 ## Acceptance Criteria
 
-- [ ] The version field defaults to `previous`; clearing it lists the recent deployments
-- [ ] The field's description says what `previous` does, that an ID is a UUID, and how to get the list
-- [ ] `docs/ci.md` matches
+- [x] The version field defaults to `previous`; clearing it lists the recent deployments
+- [x] The field's description says what `previous` does, that an ID is a UUID, and how to get the list
+- [x] `docs/ci.md` matches
 - [ ] Ran live once from the pre-filled form (not yet)
+
+## What was built
+
+`rollback.yml`'s version input defaults to `previous` with a description of both ways to choose a version; `docs/ci.md` matches. The pre-filled form has not run yet.
 
 ## Open Questions
 
