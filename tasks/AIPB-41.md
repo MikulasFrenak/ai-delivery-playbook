@@ -5,6 +5,7 @@
 **ADR:** none
 **Status:** done — [PR #71](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/71), closed 2026-12-06
 **Source:** written at the time
+**Updated by:** [AIPB-43](./AIPB-43.md)
 **Related:** [AIPB-39](./AIPB-39.md) (the rollback workflow this changes)
 
 ---

@@ -1,14 +1,15 @@
 # Rolls the real MCP server back to an earlier Worker version, started by hand from the Actions tab.
-# Leave the version empty to list recent deployments, then run again with `previous` or a version ID. See docs/ci.md.
+# The version defaults to `previous`. Clear it to list recent deployments, then run again with a version ID. See docs/ci.md.
 name: Rollback
 
 on:
   workflow_dispatch:
     inputs:
       version_id:
-        description: "`previous` (the version before the current one) or a version ID. Leave empty to list recent deployments instead."
+        description: "previous = the version before the current one. Or a version ID (a UUID): clear this field and run to list them."
         required: false
         type: string
+        default: "previous"
       reason:
         description: "Why (kept in the deployment's message)"
         required: false

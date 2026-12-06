@@ -54,12 +54,13 @@ It lists every problem at once, in the job's summary:
 Run it from the Actions tab: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
 environment, so a required reviewer on that environment applies, and it never overlaps a deploy.
 
-1. **The usual case: go back one.** Run it with `previous` and a reason. It picks the version before the current
-   deployment, calls `wrangler rollback` to make it serve 100% of traffic, then calls the server once to check it answers.
-2. **Another version.** Run it with the version empty: the job summary lists the ten most recent deployments, newest
-   first, with their version IDs, dates and messages. Run it again with the ID of the last good one. (The dashboard also
-   lists versions: Workers → ai-delivery-playbook → Deployments.) `previous` refuses a split (gradual) current deployment,
-   or a history with nothing earlier, and says so; give an ID then.
+1. **The usual case: go back one.** The version field is pre-filled with `previous`: add a reason and run. It picks the
+   version before the current deployment, calls `wrangler rollback` to make it serve 100% of traffic, then calls the
+   server once to check it answers.
+2. **Another version.** Clear the version field and run: the job summary lists the ten most recent deployments, newest
+   first, with their version IDs (UUIDs), dates and messages. Run it again with the ID of the last good one. (The dashboard
+   also lists versions: Workers → ai-delivery-playbook → Deployments.) `previous` refuses a split (gradual) current
+   deployment, or a history with nothing earlier, and says so; give an ID then.
 3. **Make it stick.** A rollback changes what is deployed, not `main`. The next merge deploys `main` again, so revert the
    bad change in a PR.
 
