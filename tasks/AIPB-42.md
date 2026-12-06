@@ -3,7 +3,7 @@
 **Ticket:** self-assigned (solo repo, no external tracker — see AGENTS.md "Ticket IDs for solo/no-tracker projects")
 **Type:** Feature (doc)
 **ADR:** none
-**Status:** open
+**Status:** done — [PR #72](https://github.com/MikulasFrenak/ai-delivery-playbook/pull/72), closed 2026-12-06
 **Source:** written at the time
 **Related:** [`docs/security.md`](../docs/security.md), [`docs/error-handling.md`](../docs/error-handling.md), [AIPB-40](./AIPB-40.md) (the same doc-first shape)
 
