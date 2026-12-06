@@ -54,8 +54,8 @@ It lists every problem at once, in the job's summary:
 Run it from the Actions tab: Actions → **Rollback** → Run workflow. It runs only from `main`, in the `production`
 environment, so a required reviewer on that environment applies, and it never overlaps a deploy.
 
-1. **Find the version.** Run it with the version empty: the job summary lists the recent deployments with their version
-   IDs. Pick the last good one. (The dashboard also lists versions: Workers → ai-delivery-playbook → Deployments.)
+1. **Find the version.** Run it with the version empty: the job summary lists the ten most recent deployments with their version
+   IDs, oldest first, so the newest is at the bottom. Pick the last good one. (The dashboard also lists versions: Workers → ai-delivery-playbook → Deployments.)
 2. **Roll back.** Run it again with that version ID and a reason. It calls `wrangler rollback`, which makes that version
    serve 100% of traffic, then calls the server once to check it answers.
 3. **Make it stick.** A rollback changes what is deployed, not `main`. The next merge deploys `main` again, so revert the
