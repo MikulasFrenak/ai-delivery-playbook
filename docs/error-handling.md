@@ -47,7 +47,7 @@ Fields worth keeping non-negotiable across every service in a system:
 
 **Only retry the transient category above**, and only with backoff:
 
-- **Exponential backoff with jitter** is the standard pattern — double the wait after each failed attempt, and add randomness so many clients retrying the same failure don't all hit the recovering service at the same instant (a "thundering herd"). Always honor a `Retry-After` header if the failing service sends one — it knows its own recovery time better than a generic backoff curve does.
+- **Exponential backoff with jitter** is the standard pattern — double the wait after each failed attempt, and add randomness so many clients retrying the same failure don't all hit the recovering service at the same instant (a "thundering herd"). Always honor a `Retry-After` header if the failing service sends one (a rate limit answers 429 with it; see [`rate-limiting.md`](./rate-limiting.md)) — it knows its own recovery time better than a generic backoff curve does.
 - **Retrying a mutating request (create, charge, submit) without an idempotency key is a data-integrity bug waiting to happen**, not just an inefficiency — a client retry after a timeout can otherwise create the order/charge the card twice, when the original request actually succeeded and only the *response* was lost. An idempotency key (client-generated, sent with the request, stored server-side against its result) lets the server recognize "I already did this" and return the original result instead of repeating the side effect.
 - **Don't retry client errors.** Retrying a 400 or 404 with the same payload fails identically every time and just adds load; the fix is in the request, not the timing.
 
