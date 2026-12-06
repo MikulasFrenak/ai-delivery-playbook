@@ -53,7 +53,7 @@ A "no" to all five means no security section gets written — a ticket that trip
 
 - **Requirements**: the 5 trigger questions run against the ticket; any "yes" gets a written Security Considerations section — this becomes part of the acceptance criteria, same treatment `define-slo` gives a reliability ask.
 - **Architecture**: a ticket with access-control or data-sensitivity implications needs that decision made before an approach is picked, not discovered while writing the handler.
-- **Implementation**: this is where `docs/error-handling.md` (A10) and secret/token handling (A04) actually get executed — the plan from Requirements becomes real code.
+- **Implementation**: this is where `docs/error-handling.md` (A10) and secret/token handling (A04) actually get executed — the plan from Requirements becomes real code. Caps on what one client can consume (rate limits, upload and page sizes, third-party spend) are in [`rate-limiting.md`](./rate-limiting.md).
 - **Verification / Release**: Claude Code's built-in `/security-review` covers the diff-time check this doc explicitly doesn't — see the distinction in the Overview above.
 
 ---
