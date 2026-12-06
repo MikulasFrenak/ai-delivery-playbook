@@ -20,7 +20,7 @@ The first live run of the rollback workflow (empty version) worked, but a versio
 - [x] The empty run shows a table of the ten recent deployments, newest first, with version, time and message
 - [x] The parsing has tests, run in CI, on the shape of wrangler's real output; the test data holds no real IDs or account details
 - [x] `docs/ci.md` describes both ways to choose a version
-- [ ] Ran live once with `previous` (not yet)
+- [x] Ran live once with `previous` (2026-12-06: twice in a row, back one version and forward again; the second returned to the version the first left)
 
 ## What was built
 

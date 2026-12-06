@@ -66,9 +66,9 @@ environment, so a required reviewer on that environment applies, and it never ov
 
 What it doesn't restore: data and bindings are untouched. Cloudflare keeps the 100 most recent versions, drops ones older
 than 30 days, and refuses a rollback across a Durable Object class change or to a version whose bound resource is gone;
-this server has neither. Not yet proven: a rollback with a version. The empty run listed ten deployments on 2026-12-05;
-`previous` and the summary table are parsed from that real output (`.github/scripts/deployments.mjs`, tested), and the
-command's flags were read from `wrangler rollback --help` (4.156.0).
+this server has neither. Run live on 2026-12-06: `previous` twice in a row, back one version and then forward again; both
+smoke tests passed, and the second `previous` returned to the version the first had left. Not yet proven: rolling back with
+an explicit version ID, a split (gradual) deployment, and a rollback after a Durable Object change (this server has none).
 
 ## One-time setup (repo admin)
 
