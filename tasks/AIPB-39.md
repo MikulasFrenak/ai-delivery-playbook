@@ -15,11 +15,11 @@ A merge to `main` deploys the real server, and the only way back was a manual `w
 
 ## Acceptance Criteria
 
-- [ ] Run with no version ID, the workflow lists recent deployments in its job summary
+- [x] Run with no version ID, the workflow lists recent deployments in its job summary (ran 2026-12-05: ten deployments, oldest first, each with its version ID)
 - [ ] Run with a version ID, it rolls the real server back to that version and the same MCP call as after a deploy passes
 - [ ] It runs only from `main`, only with a UUID as the version, and never at the same time as a deploy
 - [ ] `docs/ci.md` says how to run it, what it doesn't restore, and that a revert is what makes it stick
-- [ ] Ran live once, rolling back and then forward again
+- [ ] Ran live once, rolling back and then forward again (the listing ran; the rollback itself has not)
 
 ## What was built
 

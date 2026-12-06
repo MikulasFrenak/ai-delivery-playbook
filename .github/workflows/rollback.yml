@@ -48,7 +48,7 @@ jobs:
         if: env.VERSION_ID == ''
         run: |
           {
-            echo '### Recent deployments (newest first)'
+            echo '### Recent deployments (oldest first, the newest is last)'
             echo 'Run **Rollback** again with one of these version IDs.'
             echo '```'
             npx --yes wrangler@4.156.0 deployments list
