@@ -55,7 +55,7 @@ The comment format lives in [`review-comment-style`](./review-comment-style.md) 
 1. Read line threads (including bot reviewers), general comments and reviews. Include resolved and outdated threads.
 2. If they could not be read, say so — never claim there are none.
 3. For each: author, severity, file and line, and whether a later commit already addresses it.
-4. Verify each claim against the code yourself; mark it **Confirmed / Partly / Not reproduced**. Bot comments can be wrong or overstated.
+4. Verify each claim against the code yourself; mark it **Confirmed / Partly / Not reproduced**. Bot comments can be wrong or overstated. A bot's overall verdict (for example "approval recommended") belongs to the commit it reviewed; check which commit before you quote it.
 5. Do not repeat a raised point — list it under "Already raised" with a one-line verdict, and add only what is new.
 
 #### Re-review (a later round on the same PR)
@@ -67,12 +67,12 @@ Reviews must converge. A reviewer and an author, human or agent, can keep each o
 3. **Do not re-raise** a posted finding. When a finding is a class of bug, search for every instance once, report them together, and stop.
 4. **A late finding in code that was already in an earlier round is a review miss.** Say so plainly; do not present it as new.
 5. **After the third round with new findings each time**, say so and suggest the author reconsider the approach rather than fix line by line.
-6. **New commits invalidate an earlier approval.** Agent pushes and hand-resolved merges are the usual cause. Name the SHA in any approval draft.
+6. **New commits invalidate an earlier approval.** Agent pushes and hand-resolved merges are the usual cause. Name the SHA in any approval draft, and name in the hand-over the human approvals that are now dismissed, so the author knows a fresh approval is needed.
 
 ### Step 3: Read the change
 
 - Full diff with context (`-U5`). For large output, read the saved file in ranges.
-- Identify the intent (ticket, design doc, ADR) and read the source of truth if one exists.
+- Identify the intent (ticket, design doc, ADR) and read the source of truth if one exists. Read the PR description and the commit messages before you raise a question or a nit; the author may have answered it there.
 - **Set the depth by risk, not by size.** Read every line, and run Step 5, for CI and deploy workflows, auth and permissions, payments and billing, installers and updaters, migrations, and code that sets a pattern others will copy. For docs, copy and additive changes behind a flag, a read-through and the hygiene checks are enough.
 
 ### Step 4: Check against conventions (use history, not guesses)
@@ -84,6 +84,8 @@ Reviews must converge. A reviewer and an author, human or agent, can keep each o
 - **Principles** — if the repo has a `CONSTITUTION.md`, a change that breaks one of its must-rules is a `Must` finding; name the principle (`II. The spec comes first`). A pre-existing break is `Pre-existing`, like any other.
 - **Architecture decisions** — if the repo has `docs/adr/`, read the accepted ADRs about the code the PR touches. A change that breaks one, with no new ADR in the same PR that supersedes or amends it, is a `Must` finding; name the ADR. An edit to an accepted ADR's body (anything beyond its Status or `**Related:**` line, a broken link or a typo) is a `Must` finding too: the change belongs in a new ADR. A PR that makes a decision meeting [`docs/architecture-decisions.md`](../docs/architecture-decisions.md)'s trigger questions with no ADR is a non-blocking suggestion to run [`/adr`](./adr.md).
 - **Pre-existing or introduced?** Before you call something a finding, check the base (`git blame`, or read the file at the merge-base). A problem the PR did not introduce is tagged `Pre-existing`: it never goes under Must and never counts against the author.
+- **Reusable CI workflows** — read the called workflow's own guards. Inputs that exist only for the manual trigger (a confirmation, a readiness check) are empty when the workflow is called by another one, so those gates are skipped. Check what a manual run of the caller can reach (a live push instead of a dry run). Check that a concurrency group cannot let a dry run displace a pending live run, and that a token which can push to a protected branch is not a repo-wide secret.
+- **Dependency updates** — compare the open security advisories with the versions resolved in the lockfile on the base and on the head: which are cleared, which stay open on the same path, which the PR never touched. Prefer a scoped override over a global one when two major versions are in use. Replay the risky consumer on the new version (a small script on the installed package) instead of trusting a test that mocks it.
 - **PR hygiene** — whatever the Project-specific section requires (title format, labels, template checklist). For a risky change, also check that the description says how it was tested and how to undo it. Mark as not verified if the PR page was unreadable.
 
 ### Step 5: Verify mechanically (throwaway worktree)
@@ -96,6 +98,8 @@ cd /tmp/pr-wt && <affected tests only>
 
 - Link only installed dependencies (`node_modules`) into the worktree, never folders a setup script generates (copied runtimes, downloaded models). The dev or test server's setup step then fails copying onto the link. Let the scripts create those in the worktree.
 - Run only the affected tests, not the whole suite.
+- **Mutation check for a fix that came with a test:** break the fix by one line in the worktree, run the test and confirm it fails, then restore the file and confirm `git status` is clean. "The test fails when the fix is removed" is the evidence; a test that still passes does not cover the fix.
+- **A failing test is environment noise only after it also fails on the base** with the same install. Check the runtime version before you raise it.
 - Type-check/lint output: report only errors in files the PR changed; count the rest as environment noise.
 - Finish with `git worktree remove --force /tmp/pr-wt && git worktree prune`, delete temp files, and confirm `git status` of the clone is unchanged.
 - No sleep or poll loops — synchronous runs only.
